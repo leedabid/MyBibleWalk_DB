@@ -1,6 +1,6 @@
 {
  "versionCode": 45,
  "versionName": "1.14.13",
- "notes": "",
- "url": ""
+ "notes": "- 읽기: 절을 눌러 복사·공유·하이라이트·메모·질문 막대가 열리면, 막대가 가리는 높이만큼 본문 아래에 여유 공간을 두어 마지막 절까지 막대 위로 올려 볼 수 있게 함. 선택한 절이 막대에 가려져 있으면 보이는 곳까지 자동으로 살짝 올림. 막대를 닫으면 원래 여백으로 돌아감.",
+ "url": "https://github.com/leedabid/MyBibleWalk_DB/releases/download/v1.14.13/MyBibleWalk_1.14.13.apk"
 }
