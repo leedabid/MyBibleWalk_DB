@@ -1,6 +1,6 @@
 {
  "versionCode": 50,
  "versionName": "1.14.18",
- "notes": "",
- "url": ""
+ "notes": "- 신학적 해석: DB의 장 해설이 바뀌어도 휴대폰이 받아 둔 옛 해설(예: 출애굽기 1장의 예전 출처 각주판)을 최대 6시간 계속 보여 주던 문제 수정. 해석 화면을 열 때마다 작은 목록 파일을 새로 확인하고, 바뀐 장은 바로 새로 받아 화면을 바꿈. 인터넷이 없으면 받아 둔 것을 그대로 씀.",
+ "url": "https://github.com/leedabid/MyBibleWalk_DB/releases/download/v1.14.18/MyBibleWalk_1.14.18.apk"
 }
