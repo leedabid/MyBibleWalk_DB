@@ -82,3 +82,28 @@
 
 ## refs[].level 추가 값
 - `reference`: 성경 구절의 위치만 제시했고 본문을 직접 열어 확인하지 못함. 상태를 `verified`로 올리기 전에 본문과 대조해야 합니다.
+
+## 장별 해설 (chapters/)
+앱의 '신학적 해석' 화면이 AI에게 묻기 전에 먼저 찾는 장 단위 해설입니다. 권 개관과 같은 근거 표기 원칙을 따릅니다.
+- `chapters/index.json`: `{schema, updated, chapters: {"권번호": {"장번호": {rev, status}}}}`. `tools/make_index.py`가 만듭니다. 앱은 이 파일로 지금 읽는 장의 해설이 있는지 확인합니다.
+- `chapters/NN/CCC.json`(예: `chapters/02/001.json` = 출애굽기 1장):
+```json
+{
+  "schema": 1, "kind": "chapter", "book": 2, "name": "출애굽기", "chapter": 1,
+  "status": "draft", "updated": "2026-12-02", "author": "작성 방식",
+  "notes": ["주의 문구"],
+  "tabs": {
+    "overview":       {"title": "이 장의 흐름", "sections": [{"id": "…", "heading": "…", "sentences": [{"text": "…", "refs": [1]}]}]},
+    "geography":      {"title": "지리", "sections": []},
+    "history":        {"title": "역사", "sections": []},
+    "language":       {"title": "언어", "sections": []},
+    "culture":        {"title": "문화", "sections": []},
+    "interpretation": {"title": "해석", "sections": []}
+  },
+  "refs": [{"n": 1, "cite": "…", "where": "…", "url": "…", "accessed": "…", "level": "full", "evidence": []}]
+}
+```
+- 앱의 탭 순서와 키: 0 `overview`, 1 `geography`, 2 `history`, 3 `language`, 4 `culture`, 5 `interpretation`. 없는 탭은 앱이 AI 생성으로 채울 수 있습니다.
+- `refs` 번호는 파일 하나 안에서 모든 탭이 함께 씁니다. 같은 자료라도 위치(주해 표제·각주 번호)가 다르면 번호를 따로 둡니다.
+- 한글 성경 본문과 원문 발췌는 싣지 않습니다(`tools/check_no_excerpts.py`가 `chapters/`도 검사). 성경 구절은 위치만 `level: "reference"`로 적습니다.
+- 가독용 미리보기는 `preview/chapters/NN_이름_C장.md`.

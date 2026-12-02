@@ -18,3 +18,21 @@ for key in ('books', 'shared'):
                 e['rev'] = r; n += 1
 json.dump(idx, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('rev 갱신:', n)
+
+# 장별 해설 목록: chapters/index.json = {schema, updated, chapters: {"권번호": {"장번호": {"rev", "status"}}}}
+# 앱은 이 작은 파일만 먼저 받아, 지금 읽는 장의 해설이 DB에 있는지 확인한다.
+import glob, datetime
+chap = {}
+for f in sorted(glob.glob(os.path.join(root, 'chapters', '*', '*.json'))):
+    rel = os.path.relpath(f, root).replace(os.sep, '/')
+    if rel.endswith('/index.json'):
+        continue
+    d = json.load(open(f, encoding='utf-8'))
+    chap.setdefault(str(d['book']), {})[str(d['chapter'])] = {'rev': rev(rel), 'status': d.get('status', 'draft')}
+cp = os.path.join(root, 'chapters', 'index.json')
+old = json.load(open(cp, encoding='utf-8')) if os.path.exists(cp) else {}
+if old.get('chapters') != chap:
+    os.makedirs(os.path.dirname(cp), exist_ok=True)
+    json.dump({'schema': 1, 'updated': datetime.date.today().isoformat(), 'chapters': chap},
+              open(cp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('chapters/index.json 갱신:', sum(len(v) for v in chap.values()), '장')

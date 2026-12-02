@@ -1,0 +1,31 @@
+# -*- coding: utf-8 -*-
+"""장별 해설 JSON을 읽기 쉬운 마크다운으로: python3 tools/make_chapter_preview.py  → preview/chapters/NN_이름_C장.md"""
+import json, glob, os
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LV = {"full": "원문 확인", "abstract": "요약·검색 결과로만 확인", "secondary": "2차 자료", "reference": "구절 위치만"}
+os.makedirs(os.path.join(root, 'preview', 'chapters'), exist_ok=True)
+for f in sorted(glob.glob(os.path.join(root, 'chapters', '*', '*.json'))):
+    if f.endswith('index.json'):
+        continue
+    d = json.load(open(f, encoding='utf-8'))
+    L = [f"# {d['name']} {d['chapter']}장 — 장별 해설 ({'초안' if d['status'] == 'draft' else d['status']}, {d['updated']})", "",
+         f"_{d.get('author', '')}_", ""]
+    L += [f"> {n}" for n in d.get('notes', [])] + [""]
+    for t in d['tabs'].values():
+        L.append(f"## {t['title']}")
+        for s in t['sections']:
+            L.append(f"### {s['heading']}")
+            para = []
+            for st in s['sentences']:
+                if st.get('br') and para:
+                    L += ["　" + " ".join(para), ""]; para = []
+                para.append(st['text'] + "".join(f"[{n}]" for n in st['refs']) + (" (근거 없는 정리 문장)" if st.get('unsourced') else ""))
+            if para:
+                L += ["　" + " ".join(para), ""]
+    L.append("## 참고 자료")
+    for r in d['refs']:
+        L.append(f"{r['n']}. {r['cite']} — {r['where']}" + (f" — <{r['url']}>" if r['url'] else "")
+                 + f" ({LV.get(r['level'], r['level'])}, {r['accessed']})")
+    out = os.path.join(root, 'preview', 'chapters', f"{d['book']:02d}_{d['name']}_{d['chapter']}장.md")
+    open(out, 'w', encoding='utf-8').write("\n".join(L) + "\n")
+    print(os.path.relpath(out, root))
