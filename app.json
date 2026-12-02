@@ -1,6 +1,6 @@
 {
- "versionCode": 48,
- "versionName": "1.14.16",
- "notes": "- 신학적 해석: 미리 준비된 해석을 실시간 AI 해석과 똑같은 모양(소제목 카드, 지리 탭의 지도·여정 순서)으로 보여 줌. 위에 '미리 준비된 해석 · Claude 작성' 안내만 붙음. 출애굽기 1장부터. - '다시 생성' 또는 'AI로 새로 만들기'를 누르면 실시간 AI 해석으로 바뀌고, 아래 '미리 준비된 해석으로 돌아가기'로 되돌아옴. - (1.14.15의 문장별 출처 각주 형식도 계속 읽을 수 있게 남겨 둠) - 에뮬레이터로 확인: 개요·지리(지도)·언어·해석 탭, AI 전환, DB에 없는 장은 AI로.",
- "url": "https://github.com/leedabid/MyBibleWalk_DB/releases/download/v1.14.16/MyBibleWalk_1.14.16.apk"
+ "versionCode": 49,
+ "versionName": "1.14.17",
+ "notes": "",
+ "url": ""
 }
