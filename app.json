@@ -1,6 +1,6 @@
 {
- "versionCode": 47,
- "versionName": "1.14.15",
- "notes": "- 신학적 해석: 공개 DB(MyBibleWalk_DB)에 미리 써 둔 장별 해설이 있으면 AI보다 먼저 보여 줌. 문장마다 근거 번호가 붙어 있고, 번호나 아래 '참고 자료' 줄을 누르면 출처의 정확한 위치·확인 수준·원문 링크가 뜸. API 키 없이도 볼 수 있음. 첫 시범은 출애굽기 1장. - DB 해설이 없는 장은 지금처럼 AI가 만듦(목록 확인이 끝난 뒤에만 AI에 요청해 같은 장을 이중으로 만들지 않음). DB 해설을 보다가 '다시 생성' 또는 'AI 해설로 보기'를 누르면 AI 해설로, AI 해설 아래 '출처 해설로 돌",
- "url": "https://github.com/leedabid/MyBibleWalk_DB/releases/download/v1.14.15/MyBibleWalk_1.14.15.apk"
+ "versionCode": 48,
+ "versionName": "1.14.16",
+ "notes": "",
+ "url": ""
 }
