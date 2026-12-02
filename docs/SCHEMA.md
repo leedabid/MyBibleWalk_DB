@@ -107,3 +107,9 @@
 - `refs` 번호는 파일 하나 안에서 모든 탭이 함께 씁니다. 같은 자료라도 위치(주해 표제·각주 번호)가 다르면 번호를 따로 둡니다.
 - 한글 성경 본문과 원문 발췌는 싣지 않습니다(`tools/check_no_excerpts.py`가 `chapters/`도 검사). 성경 구절은 위치만 `level: "reference"`로 적습니다.
 - 가독용 미리보기는 `preview/chapters/NN_이름_C장.md`.
+
+### AI 해석 형식(`"style": "ai"`) — 현재 쓰는 형식
+출처 문장 형식 대신, 앱의 실시간 AI 해석과 똑같은 모양으로 Claude가 미리 써 둔 해석입니다(2026-12-02부터). 특정 주석을 옮기지 않고 일반적인 성경 지식으로 씁니다.
+- `tabs.overview|history|language|culture|interpretation`: `{"sections": [{"heading": "…", "body": "문단\n문단"}]}` (본문은 줄바꿈으로 문단 구분)
+- `tabs.geography`: `{"summary": "…", "places": [{"name","note","lat","lng"}], "journey": {"has_journey", "summary", "routes": [{"title","color","note","points":[{"name","lat","lng","note"}]}], "timeline": [{"no","time","place","event","ref"}]}}` — 좌표와 여정은 `shared/geo.json`에서 가져옴
+- `refs`는 없음. 앱은 위에 '미리 준비된 해석 · Claude 작성' 안내를 달고 AI 해석과 같은 화면으로 그립니다.
