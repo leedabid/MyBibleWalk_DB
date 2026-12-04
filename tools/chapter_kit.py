@@ -163,9 +163,34 @@ NOTES = [
 ]
 
 
+# 개역 성경체(옛 말투) 어미·표현. 해설 문장에서는 거의 쓰지 않고, 성경 본문을 옮겨 적을 때 나온다.
+# 이런 말투가 보이면 한글 성경 본문을 옮긴 것으로 보고 검사에서 떨어뜨린다(본문은 싣지 않는다는 원칙).
+ARCHAIC = re.compile(r'(?:할지니|할지라|지어다|하였더라|하시니라|하니라|되리라|하리라|될지라|있으리라|하옵소서|'
+                     r'이르시되|가라사대|할찌|하더라|하였느니라|이니라|이로다|하매|하시매|하였나니|하시더라|느니라|'
+                     r'할지어다|하라 하시|거하리라|되었더라|능하더라)(?![고는며])')  # '~되리라고 보았다' 같은 요즘 말투는 제외
+
+
+def archaic_hits(doc):
+    """옛 성경 말투가 나온 곳: [(탭, 소제목, 앞뒤 글)]"""
+    out = []
+    for key, t in doc.get('tabs', {}).items():
+        if key == 'geography':
+            secs = [{'heading': '지리', 'body': t.get('summary', '') + '\n' + (t.get('journey') or {}).get('summary', '')}]
+            secs += [{'heading': '지명', 'body': p.get('note', '')} for p in t.get('places', [])]
+        else:
+            secs = t.get('sections', [])
+        for sec in secs:
+            for m in ARCHAIC.finditer(sec.get('heading', '') + '\n' + sec.get('body', '')):
+                b = sec.get('heading', '') + '\n' + sec.get('body', '')
+                out.append((key, sec.get('heading', '')[:24], b[max(0, m.start() - 30):m.end() + 5].replace('\n', ' ')))
+    return out
+
+
 def check(doc):
     """문제 목록을 돌려준다(빈 목록이면 통과)."""
     errs = []
+    for key, head, snip in archaic_hits(doc):
+        errs.append('%s: "%s" 옛 성경 말투(한글 성경 본문 인용 의심) → 요즘 말로 풀어 쓰기: …%s…' % (key, head, snip))
     if doc.get('style') != 'ai':
         errs.append('style이 ai가 아님')
     tabs = doc.get('tabs', {})
@@ -235,6 +260,21 @@ if __name__ == '__main__':
     if cmd == 'next':
         for b, c in next_chapters(int(sys.argv[2]) if len(sys.argv) > 2 else 6):
             print('%d %d %s %d장' % (b, c, NAME[b], c))
+    elif cmd == 'revise':
+        # 이미 쓴 장 가운데 검사에 걸리는(특히 성경 본문 인용) 장 목록
+        n = int(sys.argv[2]) if len(sys.argv) > 2 else 999
+        bad = []
+        for b in ORDER:
+            for c in range(1, COUNT[b] + 1):
+                f = path(b, c)
+                if os.path.exists(f):
+                    errs = check(json.load(open(f, encoding='utf-8')))
+                    if errs:
+                        bad.append((b, c, len(errs)))
+        for b, c, k in bad[:n]:
+            print('%d %d %s %d장 (문제 %d곳)' % (b, c, NAME[b], c, k))
+        if not bad:
+            print('고칠 장 없음')
     elif cmd == 'check':
         bad = 0
         for f in sys.argv[2:]:
