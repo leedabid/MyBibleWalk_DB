@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "chapters": {
   "2": {
    "1": {
@@ -3061,6 +3061,10 @@
   "26": {
    "1": {
     "rev": "fc674977a7b4",
+    "status": "draft"
+   },
+   "2": {
+    "rev": "993bbda81ff3",
     "status": "draft"
    }
   }
