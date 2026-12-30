@@ -2,6 +2,12 @@
  "schema": 1,
  "updated": "2026-12-31",
  "chapters": {
+  "1": {
+   "1": {
+    "rev": "06ab6dc8ebb1",
+    "status": "draft"
+   }
+  },
   "2": {
    "1": {
     "rev": "bce9db2c88f6",
